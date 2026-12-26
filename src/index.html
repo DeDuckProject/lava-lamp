@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Iftach Yakar" />
+    <meta
+      name="description"
+      content="Stir glowing wax in a real-time 3D lava lamp. Explore five colors, adjust the heat and orbit the glass."
+    />
+    <title>Luma · Lava Lamp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#110a14" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23190f19'/%3E%3Cpath fill='%23ff834b' d='M15 5c-6 0-4 9-8 13a9 8 0 1 0 16-1c-5-4-3-12-8-12'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ffcb72'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*style*/
+    </style>
+  </head>
+  <body>
+    <canvas
+      tabindex="0"
+      aria-label="Interactive 3D lava lamp. Drag the wax to stir, drag outside to orbit, scroll to zoom. Press H for help."
+    ></canvas>
+    <div id="ui">
+      <header>
+        <div class="brand">
+          <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true">
+            <defs>
+              <linearGradient id="wax" x1="0" y1="0" x2=".4" y2="1">
+                <stop stop-color="var(--hot)" />
+                <stop offset=".64" stop-color="var(--glow)" />
+                <stop offset="1" stop-color="var(--cool)" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#wax)"
+              d="M11 2C4 3 8 11 4 16-3 25 4 32 13 32c9 0 15-6 13-12-2-5-9-6-9-12 0-4-2-7-6-6Z"
+            />
+            <circle cx="24" cy="6" r="3.6" fill="var(--hot)" />
+          </svg>
+          Luma
+        </div>
+        <div class="social">
+          <span>Created by <strong>Iftach Yakar</strong></span>
+          <nav aria-label="Social profiles">
+            <a
+              href="https://x.com/QuantumYakar"
+              aria-label="X (Twitter) profile"
+              title="X (Twitter) profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://bsky.app/profile/quantumyakar.bsky.social"
+              aria-label="Bluesky profile"
+              title="Bluesky profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5.202 2.659C7.954 4.725 10.914 8.914 12 11.162c1.086-2.248 4.046-6.437 6.798-8.503 1.985-1.49 5.202-2.643 5.202 1.027 0 .733-.42 6.159-.667 7.039-.856 3.061-3.976 3.842-6.751 3.37 4.85.825 6.084 3.558 3.419 6.291-5.061 5.19-7.274-1.302-7.841-2.965-.104-.305-.153-.448-.16-.326-.007-.122-.056.021-.16.326-.567 1.663-2.78 8.155-7.841 2.965-2.665-2.733-1.431-5.466 3.419-6.291-2.775.472-5.895-.309-6.751-3.37C.42 9.845 0 4.419 0 3.686c0-3.67 3.217-2.517 5.202-1.027Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/DeDuckProject"
+              aria-label="GitHub profile"
+              title="GitHub profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.419-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.52 11.52 0 0 1 6.006 0c2.291-1.553 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/iftach-yakar-1511b344/"
+              aria-label="LinkedIn profile"
+              title="LinkedIn profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+        <nav aria-label="View options">
+          <button
+            id="help"
+            aria-label="How to interact"
+            aria-expanded="false"
+            aria-controls="guide"
+            data-tip="How to interact"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.25" />
+              <path d="M9 9a3 3 0 1 1 4.57 2.62c-1.07.66-1.57 1-1.57 2.13M12 17h.01" />
+            </svg>
+          </button>
+          <button id="expand" aria-label="Enter fullscreen" data-tip="Fullscreen">
+            <svg class="enter" viewBox="0 0 24 24">
+              <path
+                d="M8.5 4H5a1 1 0 0 0-1 1v3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5"
+              />
+            </svg>
+            <svg class="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section class="panel" id="guide" aria-labelledby="guide-title" hidden>
+        <h2 id="guide-title">How to interact</h2>
+        <button class="close" aria-label="Close help">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <dl>
+          <dt>Stir the wax</dt>
+          <dd>Drag inside the glass</dd>
+          <dt>Orbit</dt>
+          <dd>Drag outside the glass</dd>
+          <dt>Zoom</dt>
+          <dd>Scroll or pinch</dd>
+          <dt>Center view</dt>
+          <dd>Double-tap outside</dd>
+        </dl>
+        <dl class="keys">
+          <dt>Play or pause</dt>
+          <dd><kbd>Space</kbd></dd>
+          <dt>Switch color</dt>
+          <dd><kbd>1</kbd> – <kbd>5</kbd></dd>
+          <dt>Hide controls</dt>
+          <dd><kbd>C</kbd></dd>
+        </dl>
+      </section>
+      <section class="panel" id="settings" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">Lamp settings</h2>
+        <button class="close" aria-label="Close settings">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <label for="power">Heat <output for="power"></output></label>
+        <input id="power" type="range" min="0" max="200" step="5" value="100" />
+        <label for="speed">Speed <output for="speed"></output></label>
+        <input id="speed" type="range" min="25" max="300" step="25" value="100" />
+        <label for="exposure">Brightness <output for="exposure"></output></label>
+        <input id="exposure" type="range" min="30" max="170" step="5" value="100" />
+        <div class="actions">
+          <button id="reset-view">Center view</button>
+          <button id="reset">Reset lamp</button>
+        </div>
+      </section>
+      <div class="dock" role="group" aria-label="Lamp controls">
+        <button id="pause" aria-label="Pause" data-tip="Pause">
+          <svg class="pause" viewBox="0 0 24 24">
+            <rect x="5" y="4" width="4.6" height="16" rx="1.4" />
+            <rect x="14.4" y="4" width="4.6" height="16" rx="1.4" />
+          </svg>
+          <svg class="play" viewBox="0 0 24 24">
+            <path
+              d="M6 5.2c0-1.4 1.5-2.24 2.7-1.53L20 10.45c1.17.7 1.17 2.4 0 3.1L8.7 20.33C7.5 21.04 6 20.2 6 18.8z"
+            />
+          </svg>
+        </button>
+        <div id="colors" role="group" aria-label="Wax color"></div>
+        <button
+          id="tune"
+          aria-label="Lamp settings"
+          aria-expanded="false"
+          aria-controls="settings"
+          data-tip="Settings"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+            <circle cx="9.5" cy="7" r="2.5" />
+            <circle cx="14.5" cy="17" r="2.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden>
+      Unable to start the lamp. Enable hardware acceleration and reload in a browser with WebGL 2.
+    </div>
+    <script>
+      /*app*/
+    </script>
+  </body>
+</html>

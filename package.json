@@ -1,0 +1,20 @@
+{
+  "name": "luma-lava-lamp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --serve",
+    "build": "tsc && node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "format": "prettier --write src/*.ts src/style.css src/index.html tests/*.mjs build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.61.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
