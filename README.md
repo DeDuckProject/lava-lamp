@@ -39,3 +39,7 @@ The model uses scaled units and starts warm. The carrier liquid is represented b
 ## Publishing
 
 GitHub Pages serves the root of the `gh-pages` branch. After running `npm test` and committing the updated standalone file on `main`, push `main` and run `git subtree push --prefix dist origin gh-pages`. Only the contents of `dist` are served.
+
+## Social media
+
+Run `npm run build` and then `node capture.mjs` to render the Open Graph and X cards in Chromium. The cards are checked into `dist` for Pages. For the silent 8-second MP4, install FFmpeg with libx264 and run `node capture.mjs --video-only`. The local output is `media/luma.mp4`.
